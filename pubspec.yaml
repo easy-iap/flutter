@@ -1,0 +1,32 @@
+name: easy_iap
+description: >-
+  Simple and elegant in-app purchase SDK for Flutter. Unified API for iOS App Store
+  and Google Play Store with functional patterns (fold, when) and multi-language support.
+version: 0.1.0
+homepage: https://github.com/easy-iap/flutter
+repository: https://github.com/easy-iap/flutter
+issue_tracker: https://github.com/easy-iap/flutter/issues
+documentation: https://github.com/easy-iap/flutter#readme
+
+environment:
+  sdk: ^3.4.0
+  flutter: ">=3.22.0"
+
+platforms:
+  android:
+  ios:
+
+dependencies:
+  flutter:
+    sdk: flutter
+  in_app_purchase: ^3.2.0
+  in_app_purchase_android: ^0.3.6+8
+  in_app_purchase_storekit: ^0.3.17+3
+  collection: ^1.18.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
