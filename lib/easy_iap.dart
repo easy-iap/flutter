@@ -230,7 +230,8 @@ class EasyIap {
   bool get hasActiveSubscription => _activeSubscriptions.isNotEmpty;
 
   /// List of active subscription receipts.
-  List<IapReceipt> get activeSubscriptions => _activeSubscriptions.values.toList();
+  List<IapReceipt> get activeSubscriptions =>
+      _activeSubscriptions.values.toList();
 
   /// Initialize the store connection.
   Future<void> initialize({bool autoRestore = true}) async {
@@ -331,7 +332,8 @@ class EasyIap {
   Future<void> _handleSuccessfulPurchase(PurchaseDetails purchase) async {
     final product = products.firstWhere(
       (p) => p.id == purchase.productID,
-      orElse: () => IapProduct(id: purchase.productID, type: ProductType.consumable),
+      orElse: () =>
+          IapProduct(id: purchase.productID, type: ProductType.consumable),
     );
 
     final receipt = IapReceipt(

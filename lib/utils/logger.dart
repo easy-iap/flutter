@@ -30,7 +30,8 @@ class IapLogger {
   static IapLogLevel level = kDebugMode ? IapLogLevel.info : IapLogLevel.none;
 
   /// Custom log handler (optional).
-  static void Function(IapLogLevel level, String message, {Object? error})? customLogger;
+  static void Function(IapLogLevel level, String message, {Object? error})?
+      customLogger;
 
   /// Log a debug message.
   static void debug(String message, {String? tag, Map<String, dynamic>? data}) {
@@ -43,12 +44,14 @@ class IapLogger {
   }
 
   /// Log a warning message.
-  static void warning(String message, {String? tag, Map<String, dynamic>? data}) {
+  static void warning(String message,
+      {String? tag, Map<String, dynamic>? data}) {
     _log(IapLogLevel.warning, message, tag: tag, data: data);
   }
 
   /// Log an error message.
-  static void error(String message, {String? tag, Object? error, Map<String, dynamic>? data}) {
+  static void error(String message,
+      {String? tag, Object? error, Map<String, dynamic>? data}) {
     _log(IapLogLevel.error, message, tag: tag, error: error, data: data);
   }
 

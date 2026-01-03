@@ -98,7 +98,8 @@ class IapResult {
     if (_success && receipt != null) {
       return onSuccess(receipt);
     }
-    return onFailure(_failure ?? const IapFailure(code: 'unknown', message: 'Unknown error'));
+    return onFailure(_failure ??
+        const IapFailure(code: 'unknown', message: 'Unknown error'));
   }
 
   /// Handle success, cancelled, and failure cases separately.
@@ -122,7 +123,8 @@ class IapResult {
     if (_failure?.isCancelled ?? false) {
       return cancelled();
     }
-    return failure(_failure ?? const IapFailure(code: 'unknown', message: 'Unknown error'));
+    return failure(_failure ??
+        const IapFailure(code: 'unknown', message: 'Unknown error'));
   }
 
   /// Execute callback on success (chainable).

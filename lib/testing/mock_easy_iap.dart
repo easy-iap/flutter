@@ -77,7 +77,8 @@ class MockEasyIap {
   bool get hasActiveSubscription => _activeSubscriptions.isNotEmpty;
 
   /// List of active subscription receipts.
-  List<IapReceipt> get activeSubscriptions => _activeSubscriptions.values.toList();
+  List<IapReceipt> get activeSubscriptions =>
+      _activeSubscriptions.values.toList();
 
   /// Initialize mock.
   Future<void> initialize({bool autoRestore = true}) async {

@@ -60,7 +60,8 @@ class IapError implements Exception {
   });
 
   /// Creates an error from a code with default message.
-  factory IapError.fromCode(String code, {String? hint, Object? originalError}) {
+  factory IapError.fromCode(String code,
+      {String? hint, Object? originalError}) {
     return IapError(
       code: code,
       message: _defaultMessages[code] ?? 'An unknown error occurred',
@@ -101,7 +102,8 @@ class IapError implements Exception {
     ErrorCodes.notAllowed: 'Check parental controls or device restrictions',
     ErrorCodes.networkError: 'Please check your internet connection',
     ErrorCodes.timeout: 'Please try again',
-    ErrorCodes.noPurchasesToRestore: 'No previous purchases found for this account',
+    ErrorCodes.noPurchasesToRestore:
+        'No previous purchases found for this account',
   };
 
   @override
@@ -115,7 +117,8 @@ class IapErrorMapper {
     final errorString = error.toString().toLowerCase();
 
     // Cancelled
-    if (errorString.contains('cancel') || errorString.contains('user_canceled')) {
+    if (errorString.contains('cancel') ||
+        errorString.contains('user_canceled')) {
       return IapError.fromCode(ErrorCodes.cancelled, originalError: error);
     }
 
@@ -126,16 +129,19 @@ class IapErrorMapper {
 
     // Payment
     if (errorString.contains('payment') || errorString.contains('billing')) {
-      return IapError.fromCode(ErrorCodes.paymentDeclined, originalError: error);
+      return IapError.fromCode(ErrorCodes.paymentDeclined,
+          originalError: error);
     }
 
     // Product
     if (errorString.contains('product') || errorString.contains('sku')) {
-      return IapError.fromCode(ErrorCodes.productNotFound, originalError: error);
+      return IapError.fromCode(ErrorCodes.productNotFound,
+          originalError: error);
     }
 
     // Not allowed
-    if (errorString.contains('not_allowed') || errorString.contains('restricted')) {
+    if (errorString.contains('not_allowed') ||
+        errorString.contains('restricted')) {
       return IapError.fromCode(ErrorCodes.notAllowed, originalError: error);
     }
 
