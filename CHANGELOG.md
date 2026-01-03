@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-01-04
+
+### Added
+- Example app with demo mode
+- CLAUDE.md for AI code generation guide
+- GitHub Actions CI/CD workflows
+
+### Changed
+- Applied dart format to all files
+- Cleaned up empty directories
+
 ## [0.1.0] - 2026-01-04
 
 ### Added

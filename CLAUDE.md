@@ -1,6 +1,6 @@
 # Easy IAP Flutter
 
-Simple and elegant in-app purchase SDK for Flutter (v0.1.0). Unified API for iOS App Store and Google Play Store.
+Simple and elegant in-app purchase SDK for Flutter (v0.1.1). Unified API for iOS App Store and Google Play Store.
 
 ## Requirements
 
