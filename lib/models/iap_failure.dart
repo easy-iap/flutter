@@ -22,8 +22,8 @@ class IapFailure {
   /// Hint for resolving the error (optional).
   final String? hint;
 
-  /// Whether the user cancelled the purchase.
-  final bool isCancelled;
+  /// Whether the user cancelled the purchase (explicit flag).
+  final bool _isCancelledFlag;
 
   /// Original exception (if available).
   final Object? originalError;
@@ -32,26 +32,38 @@ class IapFailure {
     required this.code,
     required this.message,
     this.hint,
-    this.isCancelled = false,
+    bool isCancelled = false,
     this.originalError,
-  });
+  }) : _isCancelledFlag = isCancelled;
 
   /// Creates a cancelled failure.
   const IapFailure.cancelled({
     this.code = 'cancelled',
     this.message = 'Purchase was cancelled',
     this.hint,
-  })  : isCancelled = true,
+  })  : _isCancelledFlag = true,
         originalError = null;
 
-  /// Whether this error can be safely ignored (user-initiated cancellation).
-  bool get shouldIgnore => isCancelled;
+  /// Whether the user cancelled the purchase.
+  bool get isCancelled {
+    if (_isCancelledFlag) return true;
+    const cancelledCodes = ['cancelled', 'user_cancelled'];
+    return cancelledCodes.contains(code);
+  }
+
+  /// Whether this error can be safely ignored (user-initiated cancellation or already owned).
+  bool get shouldIgnore {
+    if (isCancelled) return true;
+    const ignorableCodes = ['already_owned', 'product_already_owned', 'pending', 'purchase_pending'];
+    return ignorableCodes.contains(code);
+  }
 
   /// Whether the user can retry the purchase.
   bool get canRetry {
     const retryableCodes = [
       'network_error',
       'store_unavailable',
+      'service_unavailable',
       'timeout',
       'unknown',
     ];
@@ -85,6 +97,7 @@ class IapFailure {
       'payment_invalid',
       'billing_unavailable',
       'not_allowed',
+      'not_signed_in',
     ];
     return actionCodes.contains(code);
   }
