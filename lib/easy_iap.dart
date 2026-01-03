@@ -51,6 +51,8 @@ export 'errors/iap_error.dart';
 
 // Utils
 export 'utils/logger.dart';
+export 'utils/price_formatter.dart';
+export 'utils/subscription_helpers.dart';
 
 // Widgets
 export 'widgets/iap_builder.dart';
