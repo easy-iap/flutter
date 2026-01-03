@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-01-04
+
+### Added
+- **PriceFormatter** - Format prices with currency symbols and localization
+  - `format()` - Format price with currency
+  - `formatSubscription()` - Format with period (e.g., `$9.99/month`)
+  - `formatSavings()` - Calculate and format savings percentage
+- **SubscriptionHelpers** - Subscription status utilities
+  - `SubscriptionStatus` enum (active, expiringSoon, expired, gracePeriod)
+  - `formattedExpiryDate` - Human-readable expiry date
+  - `formattedTimeRemaining` - Time until expiry
+  - `statusMessage` - Status message for display
+  - `shouldPromptRenewal` - Whether to show renewal prompt
+- **Documentation**
+  - PATTERNS.md - Copy-paste code patterns for AI
+  - docs/SETUP.md - iOS/Android setup guide
+  - CONTRIBUTING.md - Contribution guidelines
+
+### Changed
+- Expanded test coverage from 15 to 71 tests
+- Improved `IapFailure` with better error code detection
+  - `isCancelled` now detects `user_cancelled` code
+  - `shouldIgnore` now includes `already_owned` and `pending`
+  - `canRetry` now includes `service_unavailable`
+  - `requiresUserAction` now includes `not_signed_in`
+
 ## [0.1.1] - 2026-01-04
 
 ### Added
